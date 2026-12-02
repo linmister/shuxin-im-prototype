@@ -785,8 +785,9 @@ createApp({
     }
     const profileQrGroup = computed(() => groupDetails[route.value.key] ? route.value.key : '');
     const meetingError = ref('');
-    const demoMeetingCode = '820156321';
-    const meetingRooms = ref([]);
+    const meetingRooms = ref([
+      { code: '820156321', subject: '项目评审', start: Date.now(), duration: 60, host: false, ended: false },
+    ]);
     const meetingDraft = reactive({ subject: '', immediate: true, start: '', duration: 60 });
     const meetingCreateError = ref('');
     const currentMeeting = computed(() => meetingRooms.value.find(room => room.code === route.value.key));
@@ -1855,11 +1856,7 @@ createApp({
         meetingError.value = '请输入 9 位会议号';
         return;
       }
-      let room = meetingRooms.value.find(entry => entry.code === code);
-      if (!room && code === demoMeetingCode) {
-        room = { code, subject: '项目评审', start: Date.now(), duration: 60, host: false, ended: false };
-        meetingRooms.value.unshift(room);
-      }
+      const room = meetingRooms.value.find(entry => entry.code === code);
       if (!room) {
         meetingError.value = '会议不存在';
         return;
